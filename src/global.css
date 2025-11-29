@@ -1,0 +1,86 @@
+/* ---------- BASE THEME VARIABLES ---------- */
+:root {
+  --bg: #f9fafb;
+  --card: #ffffff;
+  --text: #1e293b;
+  --text-light: #475569;
+  --border: rgba(0,0,0,0.08);
+  --primary: #2563eb;
+  --icon: #1e293b;
+  --input-bg: #ffffff;
+}
+
+/* ---------- DARK MODE ---------- */
+[data-theme="dark"] {
+  --bg: #0d0d0d;
+  --card-bg: #000000;
+  --text: #f5f5fb;
+  --text-light: #94a3b8;
+  --border: rgba(255,255,255,0.08);
+  --primary: #60a5fa;
+  --icon: #e2e8f0;
+  --input-bg: #0d0d0d;
+}
+
+/* ---------- HIGH CONTRAST / ACCESSIBILITY MODE ---------- */
+[data-theme="contrast"] {
+  --bg: #000000;
+  --card: #ffffff;
+  --text: #000000;
+  --text-light: #222;
+  --border: #000;
+  --primary: #ffcc00;
+  --icon: #000;
+  --input-bg: #ffffff;
+}
+
+/* ---------- HOVER PREVIEW STATES (for theme toggle) ---------- */
+[data-theme-preview="light"] {
+  --bg: #f9fafb;
+  --card: #ffffff;
+  --text: #1e293b;
+}
+[data-theme-preview="dark"] {
+  --bg: #0e0f10;
+  --card: #1e293b;
+  --text: #e2e8f0;
+}
+[data-theme-preview="contrast"] {
+  --bg: #000;
+  --card: #fff;
+  --text: #000;
+}
+
+/* ---------- GLOBAL RESET ---------- */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, sans-serif;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* ---------- UTILITY CLASSES ---------- */
+.bg-card { background: var(--card); }
+.text-muted { color: var(--text-light); }
+.border-theme { border: 1px solid var(--border); }
+.icon { stroke: var(--icon); transition: 0.25s; }
+
+button, input, select, textarea {
+  background: var(--input-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  transition: background .25s ease, color .25s ease, border-color .25s ease;
+}
+
+button:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.35);
+}
